@@ -2,6 +2,7 @@ import { computed, ref } from 'vue'
 
 import { useImageStore, useOriginalImageElement } from '@entities/image'
 import { exportImageAsPng } from '@features/export-image/lib/exportImageAsPng'
+import { exportOperationsAsJson } from '@features/export-image/lib/exportOperationsAsJson'
 
 const EXPORT_FAILURE_MESSAGE = 'Failed to export the image. Please try again.'
 
@@ -30,5 +31,9 @@ export function useImageExport() {
     }
   }
 
-  return { exportImage, isExporting, error }
+  function exportOperations(): void {
+    exportOperationsAsJson(imageStore.operations)
+  }
+
+  return { exportImage, exportOperations, isExporting, error }
 }
