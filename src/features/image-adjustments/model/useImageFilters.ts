@@ -6,6 +6,7 @@ export function useImageFilters(): {
   brightness: WritableComputedRef<number>
   contrast: WritableComputedRef<number>
   saturation: WritableComputedRef<number>
+  grayscale: WritableComputedRef<boolean>
 } {
   const imageStore = useImageStore()
 
@@ -24,5 +25,10 @@ export function useImageFilters(): {
     set: (value) => imageStore.updateFilters({ saturation: value }),
   })
 
-  return { brightness, contrast, saturation }
+  const grayscale = computed<boolean>({
+    get: () => imageStore.filters.grayscale,
+    set: (value) => imageStore.updateFilters({ grayscale: value }),
+  })
+
+  return { brightness, contrast, saturation, grayscale }
 }

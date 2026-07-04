@@ -3,7 +3,7 @@ import { FILTER_VALUE_MAX, FILTER_VALUE_MIN, FILTER_VALUE_STEP } from '@entities
 import { useImageFilters } from '@features/image-adjustments/model/useImageFilters'
 import LabeledSlider from '@shared/ui/LabeledSlider.vue'
 
-const { brightness, contrast, saturation } = useImageFilters()
+const { brightness, contrast, saturation, grayscale } = useImageFilters()
 </script>
 
 <template>
@@ -28,6 +28,13 @@ const { brightness, contrast, saturation } = useImageFilters()
       :min="FILTER_VALUE_MIN"
       :max="FILTER_VALUE_MAX"
       :step="FILTER_VALUE_STEP"
+    />
+    <v-switch
+      v-model="grayscale"
+      label="Grayscale"
+      color="primary"
+      density="compact"
+      hide-details
     />
   </div>
 </template>
