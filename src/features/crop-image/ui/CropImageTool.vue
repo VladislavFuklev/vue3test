@@ -65,7 +65,8 @@ function applyCrop(): void {
 <style scoped>
 .crop-image-tool__stage {
   max-height: 60vh;
-  overflow: hidden;
+  padding: 12px;
+  overflow: auto;
 }
 
 .crop-image-tool__stage img {
