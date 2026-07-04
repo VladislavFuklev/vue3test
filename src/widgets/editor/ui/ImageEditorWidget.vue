@@ -15,12 +15,12 @@ const imageStore = useImageStore()
 
 <template>
   <div class="image-editor-widget">
-    <v-toolbar flat color="surface" class="image-editor-widget__toolbar">
+    <div class="image-editor-widget__toolbar">
       <UploadImageControl />
       <CropImageTool />
       <ViewOriginalDialog />
       <ResetEditorButton />
-    </v-toolbar>
+    </div>
 
     <div class="image-editor-widget__body">
       <v-card class="image-editor-widget__stage" variant="flat">
@@ -46,9 +46,14 @@ const imageStore = useImageStore()
 </template>
 
 <style scoped>
-.image-editor-widget__toolbar :deep(.v-toolbar__content) {
+.image-editor-widget__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
-  padding: 0 16px;
+  padding: 12px 16px;
+  background-color: rgb(var(--v-theme-surface));
+  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.12);
 }
 
 .image-editor-widget__body {
@@ -60,16 +65,32 @@ const imageStore = useImageStore()
 
 .image-editor-widget__stage {
   flex: 1 1 0%;
-  min-height: 480px;
+  height: min(70vh, 640px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  overflow: hidden;
 }
 
 .image-editor-widget__sidebar {
   width: 320px;
   flex-shrink: 0;
   padding: 20px;
+}
+
+@media (max-width: 960px) {
+  .image-editor-widget__body {
+    flex-direction: column;
+  }
+
+  .image-editor-widget__stage {
+    width: 100%;
+    height: min(50vh, 420px);
+  }
+
+  .image-editor-widget__sidebar {
+    width: 100%;
+  }
 }
 </style>
