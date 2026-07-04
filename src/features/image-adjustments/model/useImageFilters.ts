@@ -5,6 +5,7 @@ import { useImageStore } from '@entities/image'
 export function useImageFilters(): {
   brightness: WritableComputedRef<number>
   contrast: WritableComputedRef<number>
+  saturation: WritableComputedRef<number>
 } {
   const imageStore = useImageStore()
 
@@ -18,5 +19,10 @@ export function useImageFilters(): {
     set: (value) => imageStore.updateFilters({ contrast: value }),
   })
 
-  return { brightness, contrast }
+  const saturation = computed<number>({
+    get: () => imageStore.filters.saturation,
+    set: (value) => imageStore.updateFilters({ saturation: value }),
+  })
+
+  return { brightness, contrast, saturation }
 }
