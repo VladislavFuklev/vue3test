@@ -6,7 +6,6 @@ dist-ssr
 
 .DS_Store
 .idea
-.claude
 *.suo
 *.ntvs*
 *.njsproj
